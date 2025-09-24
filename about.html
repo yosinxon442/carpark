@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Park - Haqida</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-parking"></i>
+                    <span data-key="site-name">Car Park</span>
+                </div>
+                
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-key="home">Bosh sahifa</a></li>
+                        <li><a href="about.html" class="nav-link active" data-key="about">Haqida</a></li>
+                        <li><a href="history.html" class="nav-link" data-key="history">Tarix</a></li>
+                        <li><a href="likes.html" class="nav-link" data-key="likes">Yoqtirilganlar</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-controls">
+                    <div class="language-selector">
+                        <button class="lang-btn" onclick="changeLanguage('uz')">UZ</button>
+                        <button class="lang-btn" onclick="changeLanguage('ru')">RU</button>
+                        <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                    </div>
+                    
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                    
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content" data-aos="fade-up">
+                <h1 data-key="about-title">Biz haqimizda</h1>
+                <p data-key="about-subtitle">O'zbekistondagi eng yaxshi parking xizmati</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text" data-aos="fade-right">
+                    <h2 data-key="our-mission">Bizning maqsadimiz</h2>
+                    <p data-key="mission-text">Car Park - O'zbekistondagi eng ishonchli va qulay parking xizmati. Biz sizning avtomobilingiz uchun xavfsiz va qulay joy topishda yordam beramiz.</p>
+                    
+                    <h3 data-key="our-services">Bizning xizmatlarimiz</h3>
+                    <ul class="services-list">
+                        <li data-key="service-1">24/7 xavfsiz parking joylari</li>
+                        <li data-key="service-2">Onlayn bron qilish tizimi</li>
+                        <li data-key="service-3">Qulay narxlar</li>
+                        <li data-key="service-4">Barcha viloyatlarda xizmat</li>
+                    </ul>
+                </div>
+                
+                <div class="about-image" data-aos="fade-left">
+                    <div class="image-placeholder">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-key="why-choose">Nima uchun bizni tanlash kerak?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-key="security">Xavfsizlik</h3>
+                    <p data-key="security-desc">Barcha parkinglarimiz 24/7 kuzatuvda va xavfsiz</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-key="convenience">Qulaylik</h3>
+                    <p data-key="convenience-desc">Onlayn bron qilish va to'lov imkoniyati</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3 data-key="affordable">Arzon narx</h3>
+                    <p data-key="affordable-desc">Eng qulay narxlarda parking xizmati</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-key="how-it-works">Qanday ishlaydi?</h2>
+            
+            <div class="steps-grid">
+                <div class="step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-key="step-1-title">Viloyat tanlang</h3>
+                        <p data-key="step-1-desc">O'zbekistonning istalgan viloyatini tanlang</p>
+                    </div>
+                </div>
+                
+                <div class="step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-key="step-2-title">Parking tanlang</h3>
+                        <p data-key="step-2-desc">Sizga mos keladigan parkingni tanlang</p>
+                    </div>
+                </div>
+                
+                <div class="step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-key="step-3-title">Bron qiling</h3>
+                        <p data-key="step-3-desc">Vaqtni belgilang va bron qiling</p>
+                    </div>
+                </div>
+                
+                <div class="step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 data-key="step-4-title">To'lang</h3>
+                        <p data-key="step-4-desc">Karta yoki naqd orqali to'lang</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-parking"></i>
+                        <span data-key="site-name">Car Park</span>
+                    </div>
+                    <p data-key="footer-desc">O'zbekistondagi eng ishonchli parking xizmati</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-key="quick-links">Tezkor havolalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-key="home">Bosh sahifa</a></li>
+                        <li><a href="about.html" data-key="about">Haqida</a></li>
+                        <li><a href="history.html" data-key="history">Tarix</a></li>
+                        <li><a href="likes.html" data-key="likes">Yoqtirilganlar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-key="contact">Aloqa</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                        <p><i class="fas fa-envelope"></i> info@carpark.uz</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Car Park. <span data-key="rights">Barcha huquqlar himoyalangan</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

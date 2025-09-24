@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Park - Tafsilotlar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-parking"></i>
+                    <span data-key="site-name">Car Park</span>
+                </div>
+                
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-key="home">Bosh sahifa</a></li>
+                        <li><a href="about.html" class="nav-link" data-key="about">Haqida</a></li>
+                        <li><a href="history.html" class="nav-link" data-key="history">Tarix</a></li>
+                        <li><a href="likes.html" class="nav-link" data-key="likes">Yoqtirilganlar</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-controls">
+                    <div class="language-selector">
+                        <button class="lang-btn" onclick="changeLanguage('uz')">UZ</button>
+                        <button class="lang-btn" onclick="changeLanguage('ru')">RU</button>
+                        <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                    </div>
+                    
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                    
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Detail Section -->
+    <section class="detail-section">
+        <div class="container">
+            <div class="detail-content" data-aos="fade-up">
+                <div class="detail-header">
+                    <button class="back-btn" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i>
+                        <span data-key="back">Orqaga</span>
+                    </button>
+                    <h1 class="detail-title" id="park-name">Park nomi</h1>
+                    <button class="like-btn" id="like-btn" onclick="toggleLike()">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                
+                <div class="detail-grid">
+                    <div class="detail-info">
+                        <div class="info-card" data-aos="fade-right">
+                            <h2 data-key="parking-info">Parking ma'lumotlari</h2>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong data-key="address">Manzil:</strong>
+                                    <span id="park-address">Manzil</span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-dollar-sign"></i>
+                                <div>
+                                    <strong data-key="price-hour">Soatiga narx:</strong>
+                                    <span id="park-price">0</span> <span data-key="som">so'm</span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-car"></i>
+                                <div>
+                                    <strong data-key="capacity">Sig'im:</strong>
+                                    <span id="park-capacity">0</span> <span data-key="cars">ta mashina</span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <strong data-key="security">Xavfsizlik:</strong>
+                                    <span id="park-security" data-key="available">Mavjud</span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong data-key="working-hours">Ish vaqti:</strong>
+                                    <span id="park-hours">24/7</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="booking-card" data-aos="fade-right" data-aos-delay="200">
+                            <h3 data-key="book-now">Hozir bron qilish</h3>
+                            <button class="book-btn" onclick="openBookingModal()">
+                                <i class="fas fa-calendar-check"></i>
+                                <span data-key="book-parking">Parking bron qilish</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-map" data-aos="fade-left">
+                        <div class="map-container">
+                            <div class="map-placeholder" id="map">
+                                <i class="fas fa-map"></i>
+                                <p data-key="map-loading">Xarita yuklanmoqda...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-key="book-parking">Parking bron qilish</h2>
+                <button class="close-btn" onclick="closeBookingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label data-key="start-time">Boshlanish vaqti:</label>
+                        <input type="datetime-local" id="start-time" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-key="duration">Davomiyligi (soat):</label>
+                        <input type="number" id="duration" min="1" value="2" required>
+                    </div>
+                    
+                    <div class="total-price">
+                        <strong data-key="total-price">Jami narx: </strong>
+                        <span id="total-amount">0</span> <span data-key="som">so'm</span>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <h3 data-key="payment-method">To'lov usuli:</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card" checked>
+                                <i class="fas fa-credit-card"></i>
+                                <span data-key="card-payment">Plastik karta</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cash">
+                                <i class="fas fa-money-bill"></i>
+                                <span data-key="cash-payment">Naqd pul</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeBookingModal()" data-key="cancel">Bekor qilish</button>
+                        <button type="submit" class="confirm-btn" data-key="confirm-booking">Tasdiqlash</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Payment Modal -->
+    <div class="modal" id="card-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-key="card-payment">Karta ma'lumotlari</h2>
+                <button class="close-btn" onclick="closeCardModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="card-form">
+                    <div class="form-group">
+                        <label data-key="card-number">Karta raqami:</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-key="expiry">Amal qilish muddati:</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="cvv">CVV:</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-key="card-holder">Karta egasining ismi:</label>
+                        <input type="text" id="card-holder" placeholder="JOHN DOE" required>
+                    </div>
+                    
+                    <div class="payment-total">
+                        <strong data-key="amount-to-pay">To'lanishi kerak: </strong>
+                        <span id="payment-amount">0</span> <span data-key="som">so'm</span>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeCardModal()" data-key="cancel">Bekor qilish</button>
+                        <button type="submit" class="pay-btn" data-key="pay-now">To'lash</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-parking"></i>
+                        <span data-key="site-name">Car Park</span>
+                    </div>
+                    <p data-key="footer-desc">O'zbekistondagi eng ishonchli parking xizmati</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-key="quick-links">Tezkor havolalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-key="home">Bosh sahifa</a></li>
+                        <li><a href="about.html" data-key="about">Haqida</a></li>
+                        <li><a href="history.html" data-key="history">Tarix</a></li>
+                        <li><a href="likes.html" data-key="likes">Yoqtirilganlar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-key="contact">Aloqa</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                        <p><i class="fas fa-envelope"></i> info@carpark.uz</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Car Park. <span data-key="rights">Barcha huquqlar himoyalangan</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Park - Bosh sahifa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-parking"></i>
+                    <span data-key="site-name">Car Park</span>
+                </div>
+                
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link active" data-key="home">Bosh sahifa</a></li>
+                        <li><a href="about.html" class="nav-link" data-key="about">Haqida</a></li>
+                        <li><a href="history.html" class="nav-link" data-key="history">Tarix</a></li>
+                        <li><a href="likes.html" class="nav-link" data-key="likes">Yoqtirilganlar</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-controls">
+                    <div class="language-selector">
+                        <button class="lang-btn" onclick="changeLanguage('uz')">UZ</button>
+                        <button class="lang-btn" onclick="changeLanguage('ru')">RU</button>
+                        <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                    </div>
+                    
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                    
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1 class="hero-title" data-key="hero-title">O'zbekistondagi eng yaxshi Car Parklar</h1>
+                <p class="hero-subtitle" data-key="hero-subtitle">Xavfsiz va qulay joy toping</p>
+                <button class="cta-btn" onclick="scrollToFilter()" data-key="find-parking">Parking topish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section" id="filter-section">
+        <div class="container">
+            <div class="filter-card" data-aos="fade-up">
+                <h2 class="filter-title" data-key="choose-region">Viloyat tanlang</h2>
+                <div class="filter-grid">
+                    <button class="region-btn" onclick="selectRegion('toshkent')" data-region="toshkent">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-key="tashkent">Toshkent</span>
+                    </button>
+                    <button class="region-btn" onclick="selectRegion('samarqand')" data-region="samarqand">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-key="samarkand">Samarqand</span>
+                    </button>
+                    <button class="region-btn" onclick="selectRegion('buxoro')" data-region="buxoro">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-key="bukhara">Buxoro</span>
+                    </button>
+                    <button class="region-btn" onclick="selectRegion('andijon')" data-region="andijon">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-key="andijan">Andijon</span>
+                    </button>
+                    <button class="region-btn" onclick="selectRegion('namangan')" data-region="namangan">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-key="namangan">Namangan</span>
+                    </button>
+                    <button class="region-btn" onclick="selectRegion('fargona')" data-region="fargona">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-key="fergana">Farg'ona</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Parks Section -->
+    <section class="car-parks-section" id="car-parks-section" style="display: none;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-key="available-parks">Mavjud parkinglar</h2>
+                <p class="section-subtitle" id="selected-region-name"></p>
+            </div>
+            
+            <div class="car-parks-grid" id="car-parks-grid">
+                <!-- Car parks will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-parking"></i>
+                        <span data-key="site-name">Car Park</span>
+                    </div>
+                    <p data-key="footer-desc">O'zbekistondagi eng ishonchli parking xizmati</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-key="quick-links">Tezkor havolalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-key="home">Bosh sahifa</a></li>
+                        <li><a href="about.html" data-key="about">Haqida</a></li>
+                        <li><a href="history.html" data-key="history">Tarix</a></li>
+                        <li><a href="likes.html" data-key="likes">Yoqtirilganlar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-key="contact">Aloqa</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                        <p><i class="fas fa-envelope"></i> info@carpark.uz</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Car Park. <span data-key="rights">Barcha huquqlar himoyalangan</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
